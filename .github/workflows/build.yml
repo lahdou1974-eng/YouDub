@@ -1,3 +1,4 @@
+
 name: Build YouDub APK
 
 on:
@@ -16,7 +17,14 @@ jobs:
           channel: stable
 
       - name: Extract project
-        run: unzip -q YouDub_starter_project.zip
+        run: |
+          ZIP_FILE="$(find . -type f -iname '*.zip' -print -quit)"
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ZIP file not found"
+            find . -maxdepth 3 -type f
+            exit 1
+          fi
+          unzip -q "$ZIP_FILE"
 
       - name: Prepare Android project
         run: |
